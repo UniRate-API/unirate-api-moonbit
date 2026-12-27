@@ -1,5 +1,5 @@
 import {
-  "unirate/unirate",
+  "rob-unirateapi/unirate",
   "moonbitlang/core/env",
 }
 

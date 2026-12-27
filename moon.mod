@@ -1,4 +1,4 @@
-name = "unirate/unirate"
+name = "rob-unirateapi/unirate"
 
 version = "0.1.0"
 

@@ -11,14 +11,14 @@ Get a free API key at **[unirateapi.com](https://unirateapi.com)**.
 ## Install
 
 ```bash
-moon add unirate/unirate
+moon add rob-unirateapi/unirate
 ```
 
 Then import it in your package's `moon.pkg`:
 
 ```
 import {
-  "unirate/unirate",
+  "rob-unirateapi/unirate",
 }
 ```
 
