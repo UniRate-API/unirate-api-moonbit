@@ -1,0 +1,6 @@
+import {
+  "unirate/unirate",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")

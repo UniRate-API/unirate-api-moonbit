@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install MoonBit (checksum-verified tarball, no install script)
+        run: |
+          set -eu
+          base=https://cli.moonbitlang.com/binaries/latest
+          curl -fsSLO "$base/moonbit-linux-x86_64.tar.gz"
+          curl -fsSLO "$base/moonbit-linux-x86_64.tar.gz.sha256"
+          sha256sum -c moonbit-linux-x86_64.tar.gz.sha256
+          mkdir -p "$HOME/.moon/lib"
+          tar xf moonbit-linux-x86_64.tar.gz -C "$HOME/.moon"
+          chmod +x "$HOME"/.moon/bin/* "$HOME/.moon/bin/internal/tcc"
+          curl -fsSL https://cli.moonbitlang.com/cores/core-latest.tar.gz | tar xz -C "$HOME/.moon/lib"
+          "$HOME/.moon/bin/moon" -C "$HOME/.moon/lib/core" bundle --warn-list -a --all
+          rm -f moonbit-linux-x86_64.tar.gz*
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - run: moon version --all
+
+      - name: Check (warnings denied)
+        run: moon check --deny-warn --target native
+
+      - name: Formatting
+        run: |
+          moon fmt
+          git diff --exit-code
+
+      - name: Mock tests (offline, no API key)
+        run: moon test --target native

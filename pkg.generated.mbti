@@ -1,0 +1,81 @@
+// Generated file, DON'T EDIT IT
+package "unirate/unirate"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub const DEFAULT_BASE_URL : String = "https://api.unirateapi.com"
+
+pub const VERSION : String = "0.1.0"
+
+pub fn check_status(Int32, String) -> Unit raise UnirateError
+
+pub fn default_transport() -> Transport
+
+pub fn encode_component(String) -> String
+
+pub fn parse_object(String) -> Map[String, @json.Json] raise UnirateError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror UnirateError {
+  InvalidRequest(String)
+  Authentication(String)
+  InvalidCurrency(String)
+  RateLimit(String)
+  Api(Int32, String)
+  Transport(String)
+}
+
+// Types and methods
+pub struct Client {
+  api_key : String
+  base_url : String
+  timeout_ms : Int32
+  // private fields
+}
+pub fn Client::build_url(Self, String, Array[(String, String)]) -> String
+pub async fn Client::convert(Self, String, amount? : Double, base? : String) -> Double
+pub async fn Client::convert_historical(Self, Double, String, String, String) -> Double
+pub async fn Client::get_historical_limits(Self) -> HistoricalLimits
+pub async fn Client::get_historical_rate(Self, String, String, amount? : Double, base? : String) -> Double
+pub async fn Client::get_historical_rates(Self, String, amount? : Double, base? : String) -> Map[String, Double]
+pub async fn Client::get_rate(Self, String, base? : String) -> Double
+pub async fn Client::get_rates(Self, base? : String) -> Map[String, Double]
+pub async fn Client::get_raw(Self, String, Array[(String, String)], format? : String, callback? : String) -> String
+pub async fn Client::get_supported_currencies(Self) -> Array[String]
+pub async fn Client::get_time_series(Self, String, String, amount? : Double, base? : String, currencies? : Array[String]) -> Map[String, Map[String, Double]]
+pub async fn Client::get_vat_rate(Self, String) -> VatRate
+pub async fn Client::get_vat_rates(Self) -> Map[String, VatRate]
+pub fn Client::new(String, base_url? : String, timeout_ms? : Int32, transport? : Transport) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CurrencyLimit {
+  earliest_date : String
+  latest_date : String
+  total_days : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HistoricalLimits {
+  total_currencies : Int32
+  currencies : Map[String, CurrencyLimit]
+}
+
+pub(all) struct Transport {
+  get : async (String, Map[String, String]) -> (Int32, String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VatRate {
+  country_code : String
+  country_name : String
+  vat_rate : Double
+}
+
+// Type aliases
+
+// Traits
